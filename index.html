@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FutbolConnect - Organiza Partidos de Fútbol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-white">
+    <nav class="sticky top-0 z-50 bg-white border-b-2 border-green-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center gap-2">
+                    <div class="text-3xl font-bold text-green-600">⚽</div>
+                    <span class="text-2xl font-bold text-gray-900">FutbolConnect</span>
+                </div>
+                <div class="hidden md:flex gap-8 items-center">
+                    <a href="#comunidad" class="text-gray-700 hover:text-green-600 font-medium transition">Comunidad</a>
+                    <a href="#canchas" class="text-gray-700 hover:text-green-600 font-medium transition">Canchas</a>
+                    <a href="#perfil" class="text-gray-700 hover:text-green-600 font-medium transition">Perfil</a>
+                    <button class="bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700 transition">
+                        Ingresa ya
+                    </button>
+                </div>
+                <div class="md:hidden">
+                    <button class="text-gray-700 text-2xl">☰</button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section relative h-96 md:h-screen flex items-center justify-center text-center overflow-hidden">
+        <div class="absolute inset-0 bg-cover bg-center" style="background-image: url('public/FondoQueda.png');">
+        </div>
+        <div class="absolute inset-0 bg-black opacity-60"></div>
+        
+        <div class="relative z-10 px-4 text-white max-w-2xl">
+            <h1 class="text-5xl md:text-7xl font-bold mb-4 text-balance">FutbolConnect</h1>
+            <p class="text-lg md:text-2xl mb-8 text-balance">¡Vive la emoción del fútbol al máximo! Organiza partidos, invita amigos y encuentra canchas.</p>
+            <button class="bg-white text-green-600 px-8 py-3 md:px-10 md:py-4 rounded-lg font-bold text-lg hover:bg-green-50 transition transform hover:scale-105">
+                Buscar Partidos Ahora
+            </button>
+        </div>
+    </section>
+
+    <section id="comunidad" class="py-12 md:py-20 px-4 bg-gray-50">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2 text-center">Encuentra tu Partido</h2>
+            <p class="text-gray-600 text-center mb-8">Filtra y encuentra el partido perfecto para ti</p>
+
+            <div class="bg-white p-6 rounded-xl shadow-md mb-8 grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Día</label>
+                    <select id="filterDay" class="w-full px-4 py-2 border-2 border-green-200 rounded-lg focus:outline-none focus:border-green-600">
+                        <option value="">Todos los días</option>
+                        <option value="lunes">Lunes</option>
+                        <option value="martes">Martes</option>
+                        <option value="miercoles">Miércoles</option>
+                        <option value="jueves">Jueves</option>
+                        <option value="viernes">Viernes</option>
+                        <option value="sabado">Sábado</option>
+                        <option value="domingo">Domingo</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Hora</label>
+                    <select id="filterHour" class="w-full px-4 py-2 border-2 border-green-200 rounded-lg focus:outline-none focus:border-green-600">
+                        <option value="">Todas las horas</option>
+                        <option value="manana">Mañana (6-12)</option>
+                        <option value="tarde">Tarde (12-18)</option>
+                        <option value="noche">Noche (18+)</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-sm font-medium text-gray-700 mb-2">Distancia</label>
+                    <select id="filterDistance" class="w-full px-4 py-2 border-2 border-green-200 rounded-lg focus:outline-none focus:border-green-600">
+                        <option value="">Cualquier distancia</option>
+                        <option value="5">Menos de 5 km</option>
+                        <option value="10">Menos de 10 km</option>
+                        <option value="20">Menos de 20 km</option>
+                    </select>
+                </div>
+                <div class="flex items-end">
+                    <button onclick="filtrarPartidos()" class="w-full bg-green-600 text-white py-2 rounded-lg font-medium hover:bg-green-700 transition">
+                        Filtrar
+                    </button>
+                </div>
+            </div>
+
+            <div id="matchesGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                </div>
+        </div>
+    </section>
+
+    <section id="canchas" class="py-12 md:py-20 px-4 bg-white">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2 text-center">Nuestras Canchas</h2>
+            <p class="text-gray-600 text-center mb-8">Encuentra las mejores canchas en Lima</p>
+
+            <div class="map-container relative w-full h-96 md:h-96 bg-gradient-to-br from-gray-200 to-gray-300 rounded-xl overflow-hidden shadow-lg border-4 border-green-200">
+                <div class="absolute inset-0 bg-cover bg-center opacity-60" style="background-image: url('/placeholder.svg?height=600&width=1200');">
+                </div>
+                
+                <div class="marker" style="top: 25%; left: 30%;" data-cancha="Cancha El Golazo">
+                    <div class="pin"></div>
+                    <div class="tooltip">Cancha El Golazo - Surco</div>
+                </div>
+                <div class="marker" style="top: 40%; left: 50%;" data-cancha="Estadio Grass">
+                    <div class="pin"></div>
+                    <div class="tooltip">Estadio Grass - San Isidro</div>
+                </div>
+                <div class="marker" style="top: 60%; left: 35%;" data-cancha="Cancha Verde">
+                    <div class="pin"></div>
+                    <div class="tooltip">Cancha Verde - Miraflores</div>
+                </div>
+                <div class="marker" style="top: 45%; left: 70%;" data-cancha="Campo de Juego">
+                    <div class="pin"></div>
+                    <div class="tooltip">Campo de Juego - La Molina</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="perfil" class="py-12 md:py-20 px-4 bg-gray-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold text-gray-900 mb-2 text-center">Perfil y Reputación</h2>
+            <p class="text-gray-600 text-center mb-8">Sistema de calificación Fair Play</p>
+
+            <div class="bg-white rounded-xl shadow-lg p-8 flex flex-col md:flex-row gap-8 items-center md:items-start">
+                <div class="flex-shrink-0">
+                    <div class="w-32 h-32 bg-gradient-to-br from-green-400 to-green-600 rounded-full flex items-center justify-center text-5xl font-bold text-white shadow-lg">
+                        DU
+                    </div>
+                </div>
+
+                <div class="flex-1">
+                    <h3 class="text-3xl font-bold text-gray-900 mb-2">Demo User</h3>
+                    <p class="text-gray-600 mb-6">Jugador activo | Miembro desde 2024</p>
+
+                    <div class="mb-8">
+                        <p class="text-lg font-bold text-gray-900 mb-3">Calificación Fair Play</p>
+                        <div id="ratingStars" class="flex gap-2 mb-3">
+                            </div>
+                        <p class="text-sm text-gray-600 italic">Haz clic en las estrellas para calificar</p>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4">
+                        <div class="bg-green-50 rounded-lg p-4 text-center border-2 border-green-200">
+                            <div class="text-2xl mb-2">⏰</div>
+                            <p class="font-semibold text-gray-900">Puntualidad</p>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4 text-center border-2 border-green-200">
+                            <div class="text-2xl mb-2">😊</div>
+                            <p class="font-semibold text-gray-900">Actitud</p>
+                        </div>
+                        <div class="bg-green-50 rounded-lg p-4 text-center border-2 border-green-200">
+                            <div class="text-2xl mb-2">🤝</div>
+                            <p class="font-semibold text-gray-900">Respeto</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-6xl mx-auto px-4">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-8">
+                <div>
+                    <h4 class="font-bold text-white mb-4">FutbolConnect</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-green-400 transition">Sobre nosotros</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition">Careers</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Producto</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-green-400 transition">Partidos</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition">Canchas</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition">Comunidad</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Soporte</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-green-400 transition">Centro de ayuda</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition">Contacto</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition">FAQ</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-bold text-white mb-4">Legal</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#" class="hover:text-green-400 transition">Privacidad</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition">Términos</a></li>
+                        <li><a href="#" class="hover:text-green-400 transition">Cookies</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="border-t border-gray-700 pt-8 text-center text-sm">
+                <p>&copy; 2026 FutbolConnect. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <div id="joinModal" class="hidden fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center z-50">
+        <div class="bg-white rounded-xl shadow-2xl p-8 max-w-sm mx-4 animate-pop">
+            <div class="text-center">
+                <div class="text-5xl mb-4">⚽</div>
+                <h3 class="text-2xl font-bold text-gray-900 mb-2">¡Éxito!</h3>
+                <p id="modalMessage" class="text-gray-600 mb-6"></p>
+                <button onclick="cerrarModal()" class="bg-green-600 text-white px-6 py-2 rounded-lg font-medium hover:bg-green-700 transition w-full">
+                    Aceptar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
